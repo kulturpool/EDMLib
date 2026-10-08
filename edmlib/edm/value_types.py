@@ -1,5 +1,11 @@
 from typing import Annotated, List, TypeAlias, Union
-from pydantic import BaseModel, Field, StringConstraints, model_validator, field_validator
+from pydantic import (
+    BaseModel,
+    Field,
+    StringConstraints,
+    model_validator,
+    field_validator,
+)
 from typing import Optional
 from typing_extensions import Self
 from edmlib.edm.validation.uri import is_valid_uri, sanitize_url_quotation
@@ -23,7 +29,10 @@ class Ref(BaseModel):
     @classmethod
     def validate_value_as_uri(cls, value: str):
         value = value.strip()
-        value = sanitize_url_quotation(value)
+        # Full sanitize_url_quotation has been disabled in favor of just quoting spaces to avoid overeager quoting, resulting in wrong urls
+        # Further url fixes should be done case by case depending on the actual errors in the data
+        # value = sanitize_url_quotation(value)
+        value = value.replace(" ", "%20")
         assert is_valid_uri(value)
         return value
 

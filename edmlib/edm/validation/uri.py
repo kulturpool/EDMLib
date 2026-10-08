@@ -61,7 +61,7 @@ def unquote_url_recursively(url: str):
 def sanitize_url_quotation(url: str):
     """
     Unquote an url until it is stripped of all quotes,
-    then quote it once savely.
+    then quote it once safely.
     NOTE: does return an url containing '?' or '#' as is.
     """
     if "?" in url or "#" in url:
