@@ -262,10 +262,10 @@ class SKOS_Concept(EDM_BaseClass):
     def validate_skos_pref_label(self) -> Self:
         pref_label: Optional[list[Lit]] = getattr(self, "skos_prefLabel")
         if pref_label and isinstance(pref_label, list) and len(pref_label) > 1:
-            tag_set = {label.lang for label in pref_label if label.lang}
+            tag_set = {label.lang if label.lang else None for label in pref_label}
             assert (
                 len(tag_set) == len(pref_label)
-            ), f"If multiple pref_labels are provided, each must have a lang tag and the lang tags must be distinct"
+            ), f"If multiple pref_labels are provided, each must have a distinct lang tag"
         return self
 
 
@@ -680,10 +680,10 @@ class EDM_Agent(EDM_BaseClass):
     def validate_skos_pref_label(self) -> Self:
         pref_label: Optional[list[Lit]] = getattr(self, "skos_prefLabel")
         if pref_label and isinstance(pref_label, list) and len(pref_label) > 1:
-            tag_set = {label.lang for label in pref_label if label.lang}
+            tag_set = {label.lang if label.lang else None for label in pref_label}
             assert (
                 len(tag_set) == len(pref_label)
-            ), f"If multiple pref_labels are provided, each must have a lang tag and the lang tags must be distinct"
+            ), f"If multiple pref_labels are provided, each must have a distinct lang tag"
         return self
 
 
@@ -864,10 +864,10 @@ class EDM_TimeSpan(EDM_BaseClass):
     def validate_skos_pref_label(self) -> Self:
         pref_label: Optional[list[Lit]] = getattr(self, "skos_prefLabel")
         if pref_label and isinstance(pref_label, list) and len(pref_label) > 1:
-            tag_set = {label.lang for label in pref_label if label.lang}
+            tag_set = {label.lang if label.lang else None for label in pref_label}
             assert (
                 len(tag_set) == len(pref_label)
-            ), f"If multiple pref_labels are provided, each must have a lang tag and the lang tags must be distinct"
+            ), f"If multiple pref_labels are provided, each must have a distinct lang tag"
         return self
 
 
@@ -1105,8 +1105,8 @@ class EDM_Place(EDM_BaseClass):
     def validate_skos_pref_label(self) -> Self:
         pref_label: Optional[list[Lit]] = getattr(self, "skos_prefLabel")
         if pref_label and isinstance(pref_label, list) and len(pref_label) > 1:
-            tag_set = {label.lang for label in pref_label if label.lang}
+            tag_set = {label.lang if label.lang else None for label in pref_label}
             assert (
                 len(tag_set) == len(pref_label)
-            ), f"If multiple pref_labels are provided, each must have a lang tag and the lang tags must be distinct"
+            ), f"If multiple pref_labels are provided, each must have a distinct lang tag"
         return self
