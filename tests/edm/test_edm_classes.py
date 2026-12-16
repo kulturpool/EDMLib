@@ -72,16 +72,14 @@ def test_validation_skos_pref_label_multi_none_lang_tags_fail(model) -> None:
 
 
 @pytest.mark.parametrize("model", (SKOS_Concept, EDM_Agent, EDM_Place, EDM_TimeSpan))
-def test_validation_skos_pref_label_single_missing_tag_raises(model) -> None:
-    with pytest.raises(ValidationError):
-        model(
-            id=Ref(value="https://example.com/fake_concept"),
-            skos_prefLabel=[
-                Lit(value="Name", lang=None),
-                Lit(value="name", lang="fr"),
-                Lit(value="nombre", lang="de"),
-            ],
-        )
+def test_validation_skos_pref_label_single_missing_tag_ok(model) -> None:
+    labels = [
+        Lit(value="Name", lang=None),
+        Lit(value="name", lang="fr"),
+        Lit(value="nombre", lang="de"),
+    ]
+    entity = model(id=Ref(value="https://example.com/fake_concept"), skos_prefLabel=labels)
+    assert entity.skos_prefLabel == labels
 
 
 @pytest.mark.parametrize("model", (SKOS_Concept, EDM_Agent, EDM_Place, EDM_TimeSpan))

@@ -16,7 +16,8 @@ from edmlib.edm import (
     Ref,
 )
 
-from typing import get_type_hints, List, Any, Dict, Self
+from inspect import get_annotations
+from typing import get_args, get_origin, get_type_hints, List, Any, Dict, Self
 from rdflib.term import _castPythonToLiteral
 
 
@@ -25,14 +26,9 @@ def check_if_many(cls: object, attname: str) -> bool:
     Checks against an objects type annotation if the attribute with 'attname' expects a list of values or a single value. I.e. checks the
     cardinality of a property in the context of a spefic class.
     """
-    hints = get_type_hints(cls).get(attname)
-    return bool(
-        hints
-        and (
-            str(hints).startswith("typing.Optional[typing.List")
-            or str(hints).startswith("typing.List")
-            or str(hints).startswith("typing.Union[typing.List")
-        ),
+    hint = get_type_hints(cls).get(attname)
+    return get_origin(hint) is list or any(
+        get_origin(member) is list for member in get_args(hint)
     )
 
 
@@ -95,8 +91,7 @@ def get_attributes(cls: object) -> Dict[str, URIRef]:
     """
     For a given edm-class, get a list of all its properties as edm_python.edm.Ref objects.
     """
-    attlist = list(cls.__dict__.get("__annotations__").keys())  # type: ignore
-    return {el: cls_attribute_to_ref_new(el) for el in attlist}
+    return {name: cls_attribute_to_ref_new(name) for name in get_annotations(cls)}
 
 
 def convert(lit_or_ref: URIRef | Literal) -> Ref | Lit:
